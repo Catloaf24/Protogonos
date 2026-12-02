@@ -16,12 +16,11 @@ TODO: Add build script & instructions for Windows
 
 ### On Linux:
 Building requires CMake and g++ (mingw is optional if you want to cross compile for Windows in the same go): <br>
-`sudo apt install cmake` <br>
-`sudo apt install g++` <br>
+`sudo apt install cmake g++` <br>
 (`sudo apt install g++-mingw-w64-x86-64`)
 
 Then just run build.sh: <br>
-(`chmod +x build.sh`) <br>
+(`sudo chmod +x build.sh`) <br>
 `./build.sh`
 
 When compiling/building for the first time it will take significantly longer since it compiles raylib into libraries for Linux and Windows 
