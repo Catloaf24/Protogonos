@@ -72,7 +72,7 @@ Every symbol/function of the engine is contained in the namespace 'pro'
            return run<Demo>({.title = "Engine demo"});
        }
 
-    For the complete starter code look into the included source files
+  For the complete starter code look into the included source files
 
 
 
