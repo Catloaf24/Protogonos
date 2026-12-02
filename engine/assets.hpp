@@ -1,8 +1,8 @@
 #pragma once
 // engine/assets.hpp — path-based, cached asset loading.
 //
-//   auto& tex = eng::assets.texture("player.png");   // loaded once, cached by name
-//   auto& mdl = eng::assets.model("ship.obj");
+//   auto& tex = pro::assets.texture("player.png");   // loaded once, cached by name
+//   auto& mdl = pro::assets.model("ship.obj");
 //
 // A missing/broken file never crashes: you get a visible fallback
 // (magenta checkerboard, unit cube, silent sound, default font) and a log warning.
@@ -15,7 +15,7 @@
 #include <typeindex>
 #include <unordered_map>
 
-namespace eng {
+namespace pro {
 
 // ---- Per-type loading rules. Specialize AssetTraits<T> to support a new asset type. ----
 template <class T> struct AssetTraits;
@@ -105,7 +105,7 @@ public:
         items.erase(it);
     }
 
-    // Called by eng::run() before the window closes (GPU resources need the GL context).
+    // Called by pro::run() before the window closes (GPU resources need the GL context).
     void unloadAll() {
         for (auto& [type, c] : caches_) c->clear();
     }
@@ -132,6 +132,6 @@ private:
     std::unordered_map<std::type_index, std::unique_ptr<ICache>> caches_;
 };
 
-inline Assets assets;  // global instance: eng::assets.texture("...")
+inline Assets assets;  // global instance: pro::assets.texture("...")
 
-}  // namespace eng
+}  // namespace pro

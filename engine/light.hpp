@@ -1,10 +1,10 @@
 #pragma once
-// engine/light.hpp — scene lights (up to 8) feeding the built-in lit shader.
+// proine/light.hpp — scene lights (up to 8) feeding the built-in lit shader.
 //
-//   eng::lighting.ambient = {40, 40, 55, 255};
-//   eng::lighting.add(eng::dirLight({-1, -2, -1}));
-//   int lamp = eng::lighting.add(eng::pointLight({0, 3, 0}, ORANGE, 1.5f, 12.f));
-//   eng::lighting[lamp].position.x += dt;      // edit lights in update()
+//   pro::lighting.ambient = {40, 40, 55, 255};
+//   pro::lighting.add(pro::dirLight({-1, -2, -1}));
+//   int lamp = pro::lighting.add(pro::pointLight({0, 3, 0}, ORANGE, 1.5f, 12.f));
+//   pro::lighting[lamp].position.x += dt;      // edit lights in update()
 //
 // With zero lights the lit shader renders flat (fullbright), so models are visible out of the box.
 // Lights are uploaded when a 3D view starts (draw::Scope3D), so change them in update(), not mid-draw.
@@ -16,7 +16,7 @@
 #include <cmath>
 #include <unordered_map>
 
-namespace eng {
+namespace pro {
 
 enum class LightType : int { Directional = 0, Point = 1, Spot = 2 };
 
@@ -129,7 +129,7 @@ public:
         }
     }
 
-    // Called by eng::run() before the window closes.
+    // Called by pro::run() before the window closes.
     void shutdown() {
         locs_.clear();
         uploaded_.clear();
@@ -180,4 +180,4 @@ private:
 
 inline Lighting lighting;  // global instance
 
-}  // namespace eng
+}  // namespace pro

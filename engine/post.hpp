@@ -1,9 +1,9 @@
 #pragma once
 // engine/post.hpp — full-screen post-processing chain ("global shader").
 //
-//   eng::post.add(eng::PostFx::Pixelate).set("blockSize", 4.f);
-//   eng::post.add(eng::PostFx::Posterize).set("levels", 5.f);
-//   auto& crt = eng::post.addFile("crt.fs");   // your own fragment shader (loaded from the asset root)
+//   pro::post.add(pro::PostFx::Pixelate).set("blockSize", 4.f);
+//   pro::post.add(pro::PostFx::Posterize).set("levels", 5.f);
+//   auto& crt = pro::post.addFile("crt.fs");   // your own fragment shader (loaded from the asset root)
 //   crt.enabled = false;                       // effects can be toggled at any time
 //
 // Effects run in the order they were added. The scene (3D + 2D) is rendered into an offscreen target,
@@ -24,7 +24,7 @@
 #include "assets.hpp"
 #include "shaders.hpp"
 
-namespace eng {
+namespace pro {
 
 enum class PostFx { Pixelate, Posterize, Vignette, Grayscale, Scanlines };
 
@@ -127,7 +127,7 @@ public:
         }
     }
 
-    // Called by eng::run() before the window closes.
+    // Called by pro::run() before the window closes.
     void shutdown() {
         clear();
         releaseTargets();
@@ -152,4 +152,4 @@ private:
 
 inline Post post;  // global instance
 
-}  // namespace eng
+}  // namespace pro

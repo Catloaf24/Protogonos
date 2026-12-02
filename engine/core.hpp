@@ -1,8 +1,8 @@
 #pragma once
 // engine/core.hpp — window, main loop, and the Game base class.
 //
-//   struct MyGame : eng::Game { void update(float dt) override {...} void draw3D() override {...} };
-//   int main() { return eng::run<MyGame>({.title = "My game"}); }
+//   struct MyGame : pro::Game { void update(float dt) override {...} void draw3D() override {...} };
+//   int main() { return pro::run<MyGame>({.title = "My game"}); }
 //
 // Frame order: update -> clear -> draw3D (camera3d) -> draw2D (camera2d) -> post effects -> drawUI (screen space).
 
@@ -16,7 +16,7 @@
 #include "material.hpp"
 #include "post.hpp"
 
-namespace eng {
+namespace pro {
 
 struct WindowConfig {
     int width = 1280;
@@ -98,4 +98,4 @@ template <class G> int run(const WindowConfig& cfg = {}) {
     return run(cfg, game);
 }
 
-}  // namespace eng
+}  // namespace pro

@@ -1,7 +1,7 @@
 #pragma once
-// engine/material.hpp — named materials + the lit model renderer.
+// proine/material.hpp — named materials + the lit model renderer.
 //
-//   using namespace eng;
+//   using namespace pro;
 //   materials.create("gold",  {.albedo = GOLD, .specular = 1.0f, .shininess = 96.f});
 //   materials.create("brick", {.albedoMap = &assets.texture("brick.png"), .specular = 0.1f});
 //
@@ -24,7 +24,7 @@
 #include "light.hpp"
 #include "shaders.hpp"
 
-namespace eng {
+namespace pro {
 
 struct MaterialDef {
     Color albedo = WHITE;                  // multiplied with the albedo texture
@@ -114,7 +114,7 @@ public:
         }
     }
 
-    // Called by eng::run() before the window closes.
+    // Called by pro::run() before the window closes.
     void shutdown() {
         if (lit_.id != 0) UnloadShader(lit_);
         if (white_.id != 0) UnloadTexture(white_);
@@ -175,4 +175,4 @@ private:
 
 inline Materials materials;  // global instance
 
-}  // namespace eng
+}  // namespace pro

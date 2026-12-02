@@ -1,6 +1,6 @@
 #include "engine/engine.hpp"
 
-using namespace eng;
+using namespace pro;
 
 struct Demo : Game {
     Actions input;

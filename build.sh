@@ -11,7 +11,7 @@ cmake -S . -B build/linux -DCMAKE_BUILD_TYPE="$TYPE"
 cmake --build build/linux -j"$(nproc)"
 
 echo "== Windows =="
-rm -rf build/windows/CMakeCache.txt build/windows/CMakeFiles   # a stale cache from a non-Windows configure breaks it
+rm -rf build/windows/CMakeCache.txt build/windows/CMakeFiles build/windows/*.exe #stale cache from a non-Windows configure breaks it
 cmake -S . -B build/windows -DCMAKE_BUILD_TYPE="$TYPE" -DCMAKE_TOOLCHAIN_FILE=mingw-w64.cmake
 cmake --build build/windows -j"$(nproc)"
 

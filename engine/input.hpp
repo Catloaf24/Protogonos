@@ -1,7 +1,7 @@
 #pragma once
 // engine/input.hpp — named actions on top of keyboard / mouse / gamepad.
 //
-//   eng::Actions in;
+//   pro::Actions in;
 //   in.key("move_x", KEY_D, +1).key("move_x", KEY_A, -1).padAxis("move_x", GAMEPAD_AXIS_LEFT_X);
 //   in.key("jump", KEY_SPACE).padButton("jump", GAMEPAD_BUTTON_RIGHT_FACE_DOWN);
 //
@@ -19,7 +19,7 @@
 #include <unordered_map>
 #include <vector>
 
-namespace eng {
+namespace pro {
 
 class Actions {
 public:
@@ -100,4 +100,4 @@ private:
     std::unordered_map<std::string, std::vector<Binding>> map_;
 };
 
-}  // namespace eng
+}  // namespace pro

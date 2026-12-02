@@ -3,7 +3,7 @@
 // Uniform names follow raylib's conventions (mvp, matModel, matNormal, viewPos, colDiffuse, texture0)
 // so raylib fills them automatically; everything else is set by the engine.
 
-namespace eng::shaders {
+namespace pro::shaders {
 
 // ---- Lit (Blinn-Phong) ----
 inline constexpr const char* litVS = R"GLSL(
@@ -171,4 +171,4 @@ void main() {
 }
 )GLSL";
 
-}  // namespace eng::shaders
+}  // namespace pro::shaders

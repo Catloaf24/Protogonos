@@ -4,7 +4,7 @@
 // Inside Game::draw3D / draw2D the engine has already opened the camera mode for you.
 // For extra cameras or render targets, use the scopes:
 //
-//   { eng::draw::Scope3D s(otherCamera); eng::draw::model(...); }
+//   { pro::draw::Scope3D s(otherCamera); pro::draw::model(...); }
 
 #include <raylib.h>
 #include <raymath.h>
@@ -14,7 +14,7 @@
 #include "light.hpp"
 #include "material.hpp"
 
-namespace eng::draw {
+namespace pro::draw {
 
 // ---- Cameras ----
 inline Camera3D camera3D(Vector3 pos = {0.f, 5.f, 10.f}, Vector3 target = {0.f, 0.f, 0.f}, float fov = 60.f) {
@@ -97,4 +97,4 @@ inline void billboard(const Camera3D& cam, const Texture2D& tex, Vector3 pos, fl
 }
 inline void grid(int slices = 20, float spacing = 1.f) { DrawGrid(slices, spacing); }
 
-}  // namespace eng::draw
+}  // namespace pro::draw
