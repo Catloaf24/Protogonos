@@ -9,6 +9,9 @@ Every symbol/function of the engine is contained in the namespace 'pro'
 **Every game is defined as a struct that inherits off the 'Game' class**
 
 ## Usage
+
+When cloning it is imperative you also recurse the submodules since raylib is a dependency and included as a submodule
+
 1. Call 'load()'. This can be used to initialize all the assets and game-relevant info. <br> From demo/main.cpp:
 
         void load() override {
