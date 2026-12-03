@@ -10,6 +10,9 @@ Every symbol/function of the engine is contained in the **namespace *'pro'***
 
 ## The first run & building
 
+When cloning it is imperative you also recurse the submodules since raylib is a dependency and included as a submodule <br>
+`git clone --recurse-submodules https://github.com/Catloaf24/Protogonos.git`
+
 ### On Windows:
 Building requires CMake and a CMake-compatible compiler. It would be best to just install the 'C++ build tools' by Microsoft. (_genuinely why tf would you not bundle a c++ compiler with your os written largely in c++???? Wtf Microsoft_)
 TODO: Add build script & instructions for Windows 
@@ -27,14 +30,12 @@ When compiling/building for the first time it will take significantly longer sin
 
 ## Usage
 
-When cloning it is imperative you also recurse the submodules since raylib is a dependency and included as a submodule
-
-1. Define the struct that contains the game. Every function(except main) and variable is declared and edited in here. <br> From demo/main.cpp: <br>
+1. Define the struct that contains the game. Every function(except *main()*) and variable is declared and edited in here. <br> From *demo/main.cpp*: <br>
         `struct Demo : Game {
             [...]
         }`
 
-3. Call 'load()'. This can be used to initialize all the assets and game-relevant info. <br> From demo/main.cpp:
+2. Within the struct define the override for *'load()'*. This can be used to initialize/load all the assets and game-relevant info. <br> From *demo/main.cpp*:
 
        void load() override {
             // Missing files fall back to a magenta checkerboard / unit cube, this runs with no assets.
@@ -50,7 +51,7 @@ When cloning it is imperative you also recurse the submodules since raylib is a 
             lighting.add(dirLight({-1.f, -2.f, -1.f}, {255, 244, 229, 255}, 0.8f));
             lamp = lighting.add(pointLight({0.f, 1.5f, 3.f}, {255, 160, 80, 255}, 1.5f, 12.f));
             
-            // Full-screen effects (toggle with 1/2/3).
+            // Full-screen effects (toggle with 1).
             pixel = &post.add(PostFx::Pixelate).set("blockSize", 3.f);
             pixel->enabled = false;
             
@@ -58,7 +59,7 @@ When cloning it is imperative you also recurse the submodules since raylib is a 
             input.key("move_y", KEY_S, +1).key("move_y", KEY_W, -1).padAxis("move_y", GAMEPAD_AXIS_LEFT_Y);
             input.key("toggle_lamp", KEY_SPACE).padButton("toggle_lamp", GAMEPAD_BUTTON_RIGHT_FACE_DOWN);
         } `
-4. Call 'update(dt)'. This is the function where variables get updated and shit gets moved. <br> From demo/main.cpp:
+3. Define *'update(dt)'*. This is the function where variables get updated and shit gets moved. <br> From *demo/main.cpp*:
 
         void update(float dt) override {
             t += dt;
@@ -73,7 +74,7 @@ When cloning it is imperative you also recurse the submodules since raylib is a 
             UpdateCamera(&camera3d, CAMERA_ORBITAL);
         }
 
-5. Then call all the 'DrawX()' functions. They draw the models/sprites/UI. <br> From demo/main.cpp:
+4. Then define all the *'DrawX()'* functions. They draw the models/sprites/UI. <br> From *demo/main.cpp*:
 
         void draw3D() override {
             draw::grid();
@@ -91,7 +92,7 @@ When cloning it is imperative you also recurse the submodules since raylib is a 
             DrawText("WASD: sprite   Space: lamp on/off   1: pixelate, 10, 36, 20, RAYWHITE);
         }
 
-6. Lastly the main() function. It opens and runs the engine. The engine returns a success/failure code. <br> From demo/main.cpp:
+7. Lastly the *main()* function. It opens and runs the engine. The engine returns a success/failure code. <br> From *demo/main.cpp*:
 
        int main() {
            return run<Demo>({.title = "Engine demo"});
