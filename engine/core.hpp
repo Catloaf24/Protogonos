@@ -27,7 +27,7 @@ struct WindowConfig {
     bool resizable = true;
     bool msaa = true;
     bool audio = true;
-    int exitKey = KEY_ESCAPE;  // 0 (KEY_NULL) disables
+    int exitKey = KEY_NULL;  // 0 (KEY_NULL) disables
     Color clear = {20, 20, 28, 255};
     std::string assetRoot = "assets";  // relative to the working directory
 };
