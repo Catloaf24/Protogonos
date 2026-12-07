@@ -19,3 +19,4 @@
 #include "material.hpp"
 #include "post.hpp"
 #include "shaders.hpp"
+#include "component.hpp"

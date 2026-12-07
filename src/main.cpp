@@ -55,8 +55,8 @@ struct Demo : Game {
 
     void draw3D() override {
         draw::grid();
-        draw::model(*ship, {0.f, 0.5f, 0.f}, {0.f, 1.f, 0.f}, angle, {1.f, 1.f, 1.f});                // assigned: gold
-        draw::model(*ship, {2.5f, 0.5f, 0.f}, 1.f, WHITE, &materials.get("rubber"));                  // override: rubber
+        draw::model(*ship, {0.f, 0.5f, 0.f}, {angle * 0.5f, angle, 0.f}, {1.f, 1.f, 1.f});                // assigned: gold
+        draw::model(*ship, {2.5f, 0.5f, 0.f}, {0.f, -angle, 0.f}, {1.f, 0.5f, 2.f}, WHITE, &materials.get("rubber"));                  // override: rubber
         draw::model(*ship, lighting[lamp].position, 0.25f, WHITE, &materials.get("glow"));             // lamp marker
     }
 

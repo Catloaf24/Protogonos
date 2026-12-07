@@ -86,6 +86,15 @@ inline void model(const Model& m, Vector3 pos, float scale = 1.f, Color tint = W
     const Matrix xf = MatrixMultiply(MatrixScale(scale, scale, scale), MatrixTranslate(pos.x, pos.y, pos.z));
     materials.drawModel(m, xf, tint, mat);
 }
+//construct Transform Matrix from different transform parameters
+inline Matrix transformMatrix(Vector3 pos, Vector3 rotDeg, Vector3 scale) {
+    const Matrix rot = MatrixMultiply(MatrixMultiply(MatrixRotateX(rotDeg.x * DEG2RAD), MatrixRotateY(rotDeg.y * DEG2RAD)), MatrixRotateZ(rotDeg.z * DEG2RAD));
+    return MatrixMultiply(MatrixMultiply(MatrixScale(scale.x, scale.y, scale.z), rot), MatrixTranslate(pos.x, pos.y, pos.z));
+}
+//draw model with full control
+inline void model(const Model& m, Vector3 pos, Vector3 rotDeg, Vector3 scale, Color tint = WHITE, const MaterialDef* mat = nullptr) {
+    materials.drawModel(m, transformMatrix(pos, rotDeg, scale), tint, mat);
+}
 inline void model(const Model& m, Vector3 pos, Vector3 axis, float angleDeg, Vector3 scale, Color tint = WHITE,
                   const MaterialDef* mat = nullptr) {
     const Matrix xf = MatrixMultiply(MatrixMultiply(MatrixScale(scale.x, scale.y, scale.z), MatrixRotate(axis, angleDeg * DEG2RAD)),
