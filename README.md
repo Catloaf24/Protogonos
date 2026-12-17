@@ -182,11 +182,11 @@ struct Lifetime : Behavior {
 
 ### There are 7 different hooks a component can call:
 ```cpp
-    start() //Runs before the first update() of the component
-    update() //Runs every frame 
-    lateUpdate() //Runs every frame after update()
-    draw3D() //Draws a model
-    draw2D() //Draws sprites
-    drawUI() //Draws UI, similar to Draw2D
-    onDestroy() //Runs when an entity is destroyed, but at the end of the update in which the entity was destroyed
+    start() {} //Runs before the first update() of the component
+    update() {} //Runs every frame 
+    lateUpdate() {} //Runs every frame after update()
+    draw3D() {} //Draws a model
+    draw2D() {} //Draws sprites
+    drawUI() {} //Draws UI, similar to Draw2D
+    onDestroy() {} //Runs when an entity is destroyed, but at the end of the update in which the entity was destroyed
 ```
