@@ -12,11 +12,12 @@
 // Backend: raylib. Requires C++20 for the {.title = ...} config syntax (C++17 works if you fill WindowConfig field by field).
 
 #include "assets.hpp"
+#include "components.hpp"
 #include "core.hpp"
 #include "draw.hpp"
+#include "ecs.hpp"
 #include "input.hpp"
 #include "light.hpp"
 #include "material.hpp"
 #include "post.hpp"
 #include "shaders.hpp"
-#include "component.hpp"

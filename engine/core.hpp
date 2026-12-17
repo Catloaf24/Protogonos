@@ -12,6 +12,7 @@
 
 #include "assets.hpp"
 #include "draw.hpp"
+#include "ecs.hpp"
 #include "light.hpp"
 #include "material.hpp"
 #include "post.hpp"
@@ -27,7 +28,7 @@ struct WindowConfig {
     bool resizable = true;
     bool msaa = true;
     bool audio = true;
-    int exitKey = KEY_NULL;  // 0 (KEY_NULL) disables
+    int exitKey = KEY_ESCAPE;  // 0 (KEY_NULL) disables
     Color clear = {20, 20, 28, 255};
     std::string assetRoot = "assets";  // relative to the working directory
 };
@@ -45,6 +46,8 @@ public:
 
     void quit() { quit_ = true; }
     bool wantsQuit() const { return quit_; }
+
+    Scene scene;  // entities + behaviours; driven by pro::run()
 
     Camera3D camera3d = draw::camera3D();
     Camera2D camera2d = draw::camera2D();
@@ -69,20 +72,23 @@ inline int run(const WindowConfig& cfg, Game& game) {
 
     game.load();
     while (!WindowShouldClose() && !game.wantsQuit()) {
-        game.update(GetFrameTime());
+        const float dt = GetFrameTime();
+        game.scene.update(dt);  // start() -> systems -> update() -> lateUpdate() -> deferred destroys
+        game.update(dt);        // then game-level logic, which sees this frame's results
 
         BeginDrawing();
         ClearBackground(cfg.clear);
         const bool fx = post.active();
         if (fx) post.begin(cfg.clear);  // scene goes to an offscreen target
-        { draw::Scope3D s(game.camera3d); game.draw3D(); }
-        { draw::Scope2D s(game.camera2d); game.draw2D(); }
-        if (fx && post.applyToUI) game.drawUI();
+        { draw::Scope3D s(game.camera3d); game.scene.draw3D(); game.draw3D(); }
+        { draw::Scope2D s(game.camera2d); game.scene.draw2D(); game.draw2D(); }
+        if (fx && post.applyToUI) { game.scene.drawUI(); game.drawUI(); }
         if (fx) post.end();             // effect chain -> window
-        if (!(fx && post.applyToUI)) game.drawUI();
+        if (!(fx && post.applyToUI)) { game.scene.drawUI(); game.drawUI(); }
         EndDrawing();
     }
     game.unload();
+    game.scene.clear();    // runs onDestroy() hooks while assets still exist
 
     post.shutdown();       // GPU resources must be freed while the GL context still exists
     materials.shutdown();  // (also resets lighting)

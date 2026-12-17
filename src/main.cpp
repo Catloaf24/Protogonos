@@ -2,74 +2,82 @@
 
 using namespace pro;
 
+// ---- plain data component: no hooks, costs nothing per frame ----
+struct Health { int hp = 100; };
+
+// ---- behaviours: ordinary components that happen to define hooks ----
+struct Spinner : Behavior {
+    Vector3 degPerSec{0.f, 45.f, 0.f};
+    void update(float dt) {
+        auto& t = get<Transform3D>();
+        t.rotation = Vector3Add(t.rotation, Vector3Scale(degPerSec, dt));
+    }
+};
+
+struct PlayerController : Behavior {
+    Actions* input = nullptr;
+    float speed = 4.f;
+    Transform3D* tr = nullptr;
+    void start() { tr = &get<Transform3D>(); }                 // cache sibling once; pointers stay valid
+    void update(float dt) {
+        const Vector2 d = input->vec("move_x", "move_y");
+        tr->position.x += d.x * speed * dt;
+        tr->position.z += d.y * speed * dt;
+    }
+};
+
+struct Lifetime : Behavior {
+    float seconds = 1.f;
+    void update(float dt) { if ((seconds -= dt) <= 0.f) destroy(); }
+    void onDestroy() { TraceLog(LOG_INFO, "Lifetime: entity %d expired", self); }
+};
+
+struct Spawner : Behavior {
+    Model* model = nullptr;
+    float every = 0.4f, timer = 0.f;
+    void update(float dt) {
+        if ((timer -= dt) > 0.f) return;
+        timer = every;
+        Entity e = scene->create();
+        scene->add<Transform3D>(e, Transform3D{.position = {(float)GetRandomValue(-4, 4), 3.f, (float)GetRandomValue(-4, 4)}, .scale = {0.3f, 0.3f, 0.3f}});
+        scene->add<ModelRenderer>(e, model, "rubber");
+        scene->add<Spinner>(e).degPerSec = {90.f, 120.f, 0.f};
+        scene->add<Lifetime>(e).seconds = 1.5f;
+    }
+};
+
 struct Demo : Game {
     Actions input;
-    Texture2D* tex = nullptr;
-    Model* ship = nullptr;
-    PostEffect *pixel = nullptr, *poster = nullptr, *vignette = nullptr;
-    Vector2 pos{200.f, 200.f};
-    float angle = 0.f, t = 0.f;
-    int lamp = -1;
 
     void load() override {
-        // Missing files fall back to a magenta checkerboard / unit cube, so this runs with no assets.
-        tex  = &assets.texture("player.png");
-        ship = &assets.model("ship.obj");
-
-        // Materials: create by name, assign to a model (or override per draw call).
+        Model* cube = &assets.model("ship.obj");   // missing file -> unit cube fallback
         materials.create("gold",   {.albedo = GOLD, .specular = 1.0f, .shininess = 96.f});
         materials.create("rubber", {.albedo = {200, 60, 60, 255}, .specular = 0.05f, .shininess = 8.f});
-        materials.create("glow",   {.albedo = YELLOW, .emissive = {255, 220, 120, 255}, .lit = false});
-        materials.assign(*ship, "gold");
-
-        // Lights.
         lighting.ambient = {35, 35, 50, 255};
-        lighting.add(dirLight({-1.f, -2.f, -1.f}, {255, 244, 229, 255}, 0.8f));
-        lamp = lighting.add(pointLight({0.f, 1.5f, 3.f}, {255, 160, 80, 255}, 1.5f, 12.f));
+        lighting.add(dirLight({-1.f, -2.f, -1.f}, {255, 244, 229, 255}, 0.9f));
 
-        // Full-screen effects (toggle with 1/2/3).
-        pixel    = &post.add(PostFx::Pixelate).set("blockSize", 3.f);
-        poster   = &post.add(PostFx::Posterize).set("levels", 6.f);
-        vignette = &post.add(PostFx::Vignette);
-        pixel->enabled = poster->enabled = false;
+        input.key("move_x", KEY_D, +1).key("move_x", KEY_A, -1);
+        input.key("move_y", KEY_S, +1).key("move_y", KEY_W, -1);
 
-        input.key("move_x", KEY_D, +1).key("move_x", KEY_A, -1).padAxis("move_x", GAMEPAD_AXIS_LEFT_X);
-        input.key("move_y", KEY_S, +1).key("move_y", KEY_W, -1).padAxis("move_y", GAMEPAD_AXIS_LEFT_Y);
-        input.key("toggle_lamp", KEY_SPACE).padButton("toggle_lamp", GAMEPAD_BUTTON_RIGHT_FACE_DOWN);
-    }
+        Entity player = scene.create();
+        scene.add<Name>(player, Name{"player"});
+        scene.add<Transform3D>(player, Transform3D{.position = {0.f, 0.5f, 0.f}});
+        scene.add<ModelRenderer>(player, cube, "gold");
+        scene.add<Health>(player);
+        scene.add<Spinner>(player);
+        auto& pc = scene.add<PlayerController>(player);
+        pc.input = &input;
 
-    void update(float dt) override {
-        t += dt;
-        angle += 30.f * dt;
-        pos = Vector2Add(pos, Vector2Scale(input.vec("move_x", "move_y"), 250.f * dt));
-
-        lighting[lamp].position = {cosf(t) * 4.f, 1.5f, sinf(t) * 4.f};  // orbiting lamp
-        if (input.pressed("toggle_lamp")) lighting[lamp].enabled = !lighting[lamp].enabled;
-
-        if (IsKeyPressed(KEY_ONE))   pixel->enabled = !pixel->enabled;
-        if (IsKeyPressed(KEY_TWO))   poster->enabled = !poster->enabled;
-        if (IsKeyPressed(KEY_THREE)) vignette->enabled = !vignette->enabled;
-
-        UpdateCamera(&camera3d, CAMERA_ORBITAL);
-    }
-
-    void draw3D() override {
-        draw::grid();
-        draw::model(*ship, {0.f, 0.5f, 0.f}, {angle * 0.5f, angle, 0.f}, {1.f, 1.f, 1.f});                // assigned: gold
-        draw::model(*ship, {2.5f, 0.5f, 0.f}, {0.f, -angle, 0.f}, {1.f, 0.5f, 2.f}, WHITE, &materials.get("rubber"));                  // override: rubber
-        draw::model(*ship, lighting[lamp].position, 0.25f, WHITE, &materials.get("glow"));             // lamp marker
-    }
-
-    void draw2D() override {
-        draw::sprite(*tex, pos);
+        Entity spawner = scene.create();
+        auto& sp = scene.add<Spawner>(spawner);
+        sp.model = cube;
     }
 
     void drawUI() override {
         DrawFPS(10, 10);
-        DrawText("WASD: sprite   Space: lamp on/off   1: pixelate  2: posterize  3: vignette", 10, 36, 20, RAYWHITE);
+        DrawText(TextFormat("entities: %d  health: %d", scene.entityCount(),
+                            scene.get<Health>(findByName(scene, "player")).hp), 10, 36, 20, RAYWHITE);
     }
 };
 
-int main() {
-    return run<Demo>({.title = "Engine demo"});
-}
+int main() { return run<Demo>({.title = "ECS + behaviours"}); }
