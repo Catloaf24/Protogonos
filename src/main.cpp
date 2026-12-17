@@ -75,9 +75,10 @@ struct Demo : Game {
 
     void drawUI() override {
         DrawFPS(10, 10);
-        DrawText(TextFormat("entities: %d  health: %d", scene.entityCount(),
-                            scene.get<Health>(findByName(scene, "player")).hp), 10, 36, 20, RAYWHITE);
+        DrawText(TextFormat("entities: %d  health: %d", scene.entityCount(), scene.get<Health>(findByName(scene, "player")).hp), 10, 36, 20, RAYWHITE);
     }
 };
 
-int main() { return run<Demo>({.title = "ECS + behaviours"}); }
+int main() { 
+    return run<Demo>({.title = "ECS + behaviours"}); 
+}
